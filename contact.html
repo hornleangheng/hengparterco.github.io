@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Article | Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-body" id="admin-page" data-page="create">
+  <aside class="admin-sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">N</div>
+      <div><span>NewsHub</span><small>Admin Panel</small></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-title">Main</div>
+      <a href="/admin/dashboard.html" class="sidebar-link"><span class="icon">📊</span> Dashboard</a>
+      <a href="/admin/articles.html" class="sidebar-link"><span class="icon">📰</span> Articles</a>
+      <a href="/admin/create.html" class="sidebar-link active"><span class="icon">✏️</span> Create Article</a>
+      <a href="/admin/categories.html" class="sidebar-link"><span class="icon">📂</span> Categories</a>
+      <div class="nav-section-title" style="margin-top:12px">System</div>
+      <a href="/" class="sidebar-link" target="_blank"><span class="icon">🌐</span> View Site</a>
+      <a href="#" class="sidebar-link" onclick="logout()"><span class="icon">🚪</span> Logout</a>
+    </nav>
+  </aside>
+
+  <div class="admin-main">
+    <div class="admin-topbar">
+      <div class="topbar-left">
+        <span class="page-title" id="form-title">✏️ Create Article</span>
+      </div>
+      <div class="topbar-right">
+        <a href="/admin/articles.html" class="btn btn-secondary btn-sm">← Back</a>
+        <div class="user-badge">
+          <div class="user-avatar" id="user-avatar-text">A</div>
+          <span id="topbar-username">Admin</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-content">
+      <form id="article-form">
+        <div style="display:grid;grid-template-columns:1fr 340px;gap:20px;align-items:start">
+          <!-- Left Column -->
+          <div>
+            <div class="form-card">
+              <h3>📝 Article Details</h3>
+              <div style="display:flex;flex-direction:column;gap:16px">
+                <div class="form-group">
+                  <label for="art-title">Title <span style="color:red">*</span></label>
+                  <input type="text" id="art-title" placeholder="Enter article title..." required>
+                </div>
+                <div class="form-group">
+                  <label for="art-desc">Description / Excerpt <span style="color:red">*</span></label>
+                  <textarea id="art-desc" placeholder="Brief description (shown in article cards)..." rows="3" required></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Rich Editor -->
+            <div class="form-card">
+              <h3>📄 Content <span style="color:red">*</span></h3>
+              <div id="rich-editor">
+                <div class="editor-toolbar">
+                  <button type="button" class="toolbar-btn" onclick="editorCmd('bold')"><strong>B</strong></button>
+                  <button type="button" class="toolbar-btn" onclick="editorCmd('italic')"><em>I</em></button>
+                  <button type="button" class="toolbar-btn" onclick="editorCmd('underline')"><u>U</u></button>
+                  <button type="button" class="toolbar-btn" onclick="editorCmd('strikeThrough')"><s>S</s></button>
+                  <span style="width:1px;background:#ddd;margin:0 4px"></span>
+                  <button type="button" class="toolbar-btn" onclick="editorCmd('justifyLeft')">⬅</button>
+                  <button type="button" class="toolbar-btn" onclick="editorCmd('justifyCenter')">☰</button>
+                  <button type="button" class="toolbar-btn" onclick="editorCmd('justifyRight')">➡</button>
+                  <span style="width:1px;background:#ddd;margin:0 4px"></span>
+                  <button type="button" class="toolbar-btn" onclick="editorCmd('insertUnorderedList')">• List</button>
+                  <button type="button" class="toolbar-btn" onclick="editorCmd('insertOrderedList')">1. List</button>
+                  <button type="button" class="toolbar-btn" onclick="insertLink()">🔗 Link</button>
+                  <button type="button" class="toolbar-btn" onclick="insertQuote()">❝ Quote</button>
+                  <span style="width:1px;background:#ddd;margin:0 4px"></span>
+                  <button type="button" class="toolbar-btn" onclick="document.execCommand('formatBlock',false,'h2')">H2</button>
+                  <button type="button" class="toolbar-btn" onclick="document.execCommand('formatBlock',false,'h3')">H3</button>
+                  <button type="button" class="toolbar-btn" onclick="document.execCommand('formatBlock',false,'p')">P</button>
+                </div>
+                <div id="editor-area" contenteditable="true" placeholder="Start writing your article content here...">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column -->
+          <div>
+            <div class="form-card">
+              <h3>⚙️ Settings</h3>
+              <div style="display:flex;flex-direction:column;gap:14px">
+                <div class="form-group">
+                  <label for="article-category">Category <span style="color:red">*</span></label>
+                  <select id="article-category" required>
+                    <option value="">Select category</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="art-author">Author</label>
+                  <input type="text" id="art-author" placeholder="Author name">
+                </div>
+                <div class="form-group">
+                  <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+                    <input type="checkbox" id="art-featured" style="width:16px;height:16px;accent-color:var(--admin-primary)">
+                    <span>⭐ Featured Article</span>
+                  </label>
+                  <p class="form-text">Featured articles appear in the homepage slider</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-card">
+              <h3>🖼️ Featured Image</h3>
+              <div class="form-group">
+                <label>Upload Image</label>
+                <div class="img-upload-area" id="upload-area">
+                  <div class="upload-icon">🖼️</div>
+                  <p>Click or drag & drop to upload</p>
+                  <small>PNG, JPG, WEBP up to 5MB</small>
+                </div>
+                <input type="file" id="file-input" accept="image/*" style="display:none">
+                <div id="img-preview"></div>
+              </div>
+              <div class="form-group" style="margin-top:12px">
+                <label>Or paste image URL</label>
+                <input type="url" id="image-url-input" placeholder="https://example.com/image.jpg">
+              </div>
+            </div>
+
+            <div style="display:flex;gap:10px">
+              <button type="submit" class="btn btn-primary" id="submit-btn" style="flex:1;justify-content:center;padding:11px">
+                💾 Save Article
+              </button>
+              <a href="/admin/articles.html" class="btn btn-secondary" style="padding:11px 16px">Cancel</a>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/js/admin.js"></script>
+  <script>
+    function insertLink() {
+      const url = prompt('Enter URL:');
+      if (url) document.execCommand('createLink', false, url);
+    }
+    function insertQuote() {
+      document.execCommand('formatBlock', false, 'blockquote');
+    }
+  </script>
+</body>
+</html>

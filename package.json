@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | NewsHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header id="header">
+    <div class="header-main" style="border-bottom:3px solid var(--primary)">
+      <div class="container" style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px">
+        <a href="/" class="logo">
+          <div class="logo-icon">N</div>
+          <div class="logo-text"><span>NewsHub</span><span>Your Trusted News Source</span></div>
+        </a>
+        <a href="/" class="btn" style="color:var(--primary);font-weight:700">← Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container" style="padding:48px 16px;max-width:800px">
+      <h1 style="font-family:var(--font-display);font-size:36px;color:var(--secondary);margin-bottom:16px">About NewsHub</h1>
+      <p style="font-size:17px;color:var(--text-muted);margin-bottom:32px;line-height:1.7">Your trusted source for breaking news, in-depth analysis, and the stories that matter most.</p>
+      
+      <div style="background:white;border-radius:8px;padding:32px;box-shadow:var(--card-shadow);margin-bottom:24px">
+        <h2 style="font-family:var(--font-display);color:var(--secondary);margin-bottom:16px">Our Mission</h2>
+        <p style="line-height:1.8;color:var(--text)">NewsHub is committed to delivering accurate, timely, and comprehensive news coverage to our readers. We believe that an informed public is the foundation of a healthy society. Our team of dedicated journalists works around the clock to bring you the stories that shape our world.</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px">
+        <div style="background:white;border-radius:8px;padding:24px;text-align:center;box-shadow:var(--card-shadow)">
+          <div style="font-size:32px;margin-bottom:8px">📰</div>
+          <h3 style="font-family:var(--font-display);color:var(--secondary)">Quality Journalism</h3>
+          <p style="font-size:13px;color:var(--text-muted)">Fact-checked, verified reporting</p>
+        </div>
+        <div style="background:white;border-radius:8px;padding:24px;text-align:center;box-shadow:var(--card-shadow)">
+          <div style="font-size:32px;margin-bottom:8px">⚡</div>
+          <h3 style="font-family:var(--font-display);color:var(--secondary)">Breaking News</h3>
+          <p style="font-size:13px;color:var(--text-muted)">24/7 news coverage</p>
+        </div>
+        <div style="background:white;border-radius:8px;padding:24px;text-align:center;box-shadow:var(--card-shadow)">
+          <div style="font-size:32px;margin-bottom:8px">🌍</div>
+          <h3 style="font-family:var(--font-display);color:var(--secondary)">Global Coverage</h3>
+          <p style="font-size:13px;color:var(--text-muted)">Local and international news</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-bottom" style="background:var(--secondary)">
+      <div class="container"><p>© 2024 NewsHub. All rights reserved.</p></div>
+    </div>
+  </footer>
+</body>
+</html>

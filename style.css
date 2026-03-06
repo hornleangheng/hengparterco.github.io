@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Categories | Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-body" id="admin-page" data-page="categories">
+  <aside class="admin-sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">N</div>
+      <div><span>NewsHub</span><small>Admin Panel</small></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-title">Main</div>
+      <a href="/admin/dashboard.html" class="sidebar-link"><span class="icon">📊</span> Dashboard</a>
+      <a href="/admin/articles.html" class="sidebar-link"><span class="icon">📰</span> Articles</a>
+      <a href="/admin/create.html" class="sidebar-link"><span class="icon">✏️</span> Create Article</a>
+      <a href="/admin/categories.html" class="sidebar-link active"><span class="icon">📂</span> Categories</a>
+      <div class="nav-section-title" style="margin-top:12px">System</div>
+      <a href="/" class="sidebar-link" target="_blank"><span class="icon">🌐</span> View Site</a>
+      <a href="#" class="sidebar-link" onclick="logout()"><span class="icon">🚪</span> Logout</a>
+    </nav>
+  </aside>
+
+  <div class="admin-main">
+    <div class="admin-topbar">
+      <div class="topbar-left"><span class="page-title">📂 Categories</span></div>
+      <div class="topbar-right">
+        <div class="user-badge">
+          <div class="user-avatar" id="user-avatar-text">A</div>
+          <span id="topbar-username">Admin</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-content">
+      <div style="display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start">
+        <!-- Categories Table -->
+        <div class="table-card">
+          <div class="table-header">
+            <h3>All Categories</h3>
+          </div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Icon</th>
+                  <th>Name</th>
+                  <th>Slug</th>
+                  <th>Color</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="categories-list">
+                <tr><td colspan="5" style="text-align:center;padding:20px;color:#999">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Add Category Form -->
+        <div class="form-card">
+          <h3>➕ Add Category</h3>
+          <form id="category-form" style="display:flex;flex-direction:column;gap:14px">
+            <div class="form-group">
+              <label for="cat-name">Name <span style="color:red">*</span></label>
+              <input type="text" id="cat-name" placeholder="e.g. Politics" required>
+            </div>
+            <div class="form-group">
+              <label for="cat-desc">Description</label>
+              <input type="text" id="cat-desc" placeholder="Brief description">
+            </div>
+            <div class="form-group">
+              <label for="cat-icon">Icon (emoji)</label>
+              <input type="text" id="cat-icon" placeholder="🏛️" value="📰" maxlength="4">
+            </div>
+            <div class="form-group">
+              <label for="cat-color">Color</label>
+              <div style="display:flex;gap:8px;align-items:center">
+                <input type="color" id="cat-color" value="#c0392b" style="width:50px;height:36px;padding:2px;cursor:pointer">
+                <input type="text" id="cat-color-text" value="#c0392b" placeholder="#c0392b" style="flex:1"
+                  oninput="document.getElementById('cat-color').value=this.value">
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="justify-content:center">➕ Add Category</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/js/admin.js"></script>
+  <script>
+    document.getElementById('cat-color').addEventListener('input', e => {
+      document.getElementById('cat-color-text').value = e.target.value;
+    });
+  </script>
+</body>
+</html>
